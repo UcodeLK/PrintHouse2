@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Print House | Sri Lanka's Premier Offset Printing Company</title>
+  <meta name="description"
+    content="Print House is Sri Lanka's leading offset printing company based in Galle, delivering high-end design, packaging, and printing solutions since 2010.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ---- HERO ---- */
+    .hero {
+      min-height: 100vh;
+      background: var(--navy-base);
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 11rem 2rem 7rem;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 50% at 75% 40%, rgba(201, 169, 110, .08) 0%, transparent 65%),
+        radial-gradient(ellipse 60% 60% at 15% 80%, rgba(16, 28, 48, .7) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+      position: relative;
+    }
+
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(3rem, 5.5vw, 5.2rem);
+      font-weight: 400;
+      line-height: 1.12;
+      color: var(--white);
+      margin-bottom: 2rem;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      display: block;
+      color: var(--gold-light);
+    }
+
+    .hero-desc {
+      font-size: 1.1rem;
+      font-weight: 300;
+      color: var(--text-body);
+      line-height: 1.9;
+      margin-bottom: 3.5rem;
+      max-width: 520px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    /* Hero Image Stack */
+    .hero-visual {
+      position: relative;
+    }
+
+    .hero-img-box {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--navy-border-gold);
+      box-shadow: var(--shadow-card);
+      height: 480px;
+      position: relative;
+    }
+
+    .hero-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-badge-float {
+      position: absolute;
+      bottom: 2rem;
+      left: -2rem;
+      background: rgba(10, 19, 34, 0.92);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      border: 1px solid var(--navy-border-gold);
+      padding: 1.25rem 1.75rem;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-badge-icon {
+      font-size: 1.8rem;
+    }
+
+    .hero-badge-text strong {
+      display: block;
+      font-size: .9rem;
+      color: var(--white);
+      font-weight: 500;
+    }
+
+    .hero-badge-text span {
+      font-size: .78rem;
+      color: var(--gold);
+    }
+
+    /* ---- WHY US GRID ---- */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5rem;
+      margin-top: 4rem;
+    }
+
+    .why-card {
+      background: var(--navy-surface);
+      border: 1px solid var(--navy-border);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: all 0.35s var(--ease);
+    }
+
+    .why-card:hover {
+      border-color: var(--navy-border-gold);
+      box-shadow: var(--shadow-card);
+      transform: translateY(-6px);
+    }
+
+    .why-img {
+      height: 200px;
+      width: 100%;
+    }
+
+    .why-content {
+      padding: 2.25rem 2rem;
+    }
+
+    .why-title {
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      font-weight: 400;
+      margin-bottom: .85rem;
+      color: var(--white);
+    }
+
+    .why-desc {
+      font-size: .95rem;
+      color: var(--text-muted);
+      font-weight: 300;
+      line-height: 1.8;
+    }
+
+    /* ---- SERVICES GRID ---- */
+    .services-preview {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 4rem;
+    }
+
+    .svc-card {
+      background: var(--navy-surface);
+      border: 1px solid var(--navy-border);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: all 0.35s var(--ease);
+    }
+
+    .svc-card:hover {
+      border-color: var(--navy-border-gold);
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .svc-img {
+      height: 180px;
+      width: 100%;
+      position: relative;
+    }
+
+    .svc-content {
+      padding: 2rem 1.75rem;
+    }
+
+    .svc-num {
+      font-family: var(--serif);
+      font-size: 1.75rem;
+      font-weight: 400;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: .75rem;
+      display: block;
+    }
+
+    .svc-name {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--white);
+      margin-bottom: .5rem;
+    }
+
+    .svc-short {
+      font-size: .875rem;
+      color: var(--text-muted);
+      font-weight: 300;
+      line-height: 1.6;
+    }
+
+    /* ---- FACILITY FEATURE ---- */
+    .facility-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .facility-img {
+      height: 420px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--navy-border-gold);
+    }
+
+    /* ---- AWARDS BANNER ---- */
+    .awards-banner {
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 5rem 2rem;
+      background: var(--navy-surface);
+      border-top: 1px solid var(--navy-border);
+      border-bottom: 1px solid var(--navy-border);
+    }
+
+    .award-pill {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      padding: 1.25rem 2rem;
+      background: var(--navy-base);
+      border: 1px solid var(--navy-border-gold);
+      border-radius: 6px;
+    }
+
+    .award-pill-icon {
+      font-size: 1.75rem;
+    }
+
+    .award-pill-text strong {
+      display: block;
+      font-size: .9rem;
+      color: var(--white);
+      font-weight: 500;
+    }
+
+    .award-pill-text span {
+      font-size: .78rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 950px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+        gap: 4rem;
+      }
+
+      .hero-badge-float {
+        position: static;
+        margin-top: 1.5rem;
+        width: 100%;
+        justify-content: center;
+      }
+
+      .hero-img-box {
+        height: 350px;
+      }
+
+      .why-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .services-preview {
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+      }
+
+      .facility-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .services-preview {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="nav-logo-mark">PH</div>
+        <span class="nav-logo-text">PRINT<em>HOUSE</em></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link active">Home</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+        <li><a href="services.html" class="nav-link">Services</a></li>
+        <li><a href="portfolio.html" class="nav-link">Portfolio</a></li>
+        <li><a href="technology.html" class="nav-link">Technology</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+        <li><a href="quotation.html" class="nav-cta">Get a Quote</a></li>
+      </ul>
+      <button class="nav-ham" id="ham" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="eyebrow">Sri Lanka's Premier Offset Printers</div>
+        <h1 class="hero-title">
+          Where Ideas<br>
+          <em>Come to Print</em>
+        </h1>
+        <p class="hero-desc">From business cards to full-colour catalogues — we craft printed pieces that keep you
+          looking extraordinary. Based in Galle, Sri Lanka since 2010.</p>
+        <div class="hero-actions">
+          <a href="portfolio.html" class="btn btn-gold">View Our Work</a>
+          <a href="contact.html" class="btn btn-outline-light">Get in Touch</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-img-box">
+          <img src="https://images.unsplash.com/photo-1562654501-a0ccc0fc3fb1?auto=format&fit=crop&w=1000&q=80"
+            alt="High-end Offset Press at Print House Galle">
+          <div class="img-overlay"></div>
+        </div>
+        <div class="hero-badge-float">
+          <div class="hero-badge-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 4H6v7a6 6 0 0 0 12 0V4z"/></svg>
+          </div>
+          <div class="hero-badge-text">
+            <strong>NEDA Award Winner 2014</strong>
+            <span>Best Entrepreneur — Southern Province</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stat-strip">
+    <div class="stat-card">
+      <span class="stat-num" data-target="15">0</span>
+      <span class="stat-label">Years of Excellence</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-num" data-target="500">0</span>
+      <span class="stat-label">Happy Clients</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-num" data-target="9">0</span>
+      <span class="stat-label">Core Services</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-num" data-target="4">0</span>
+      <span class="stat-label">Industry Awards</span>
+    </div>
+  </div>
+
+  <!-- WHY PRINT HOUSE -->
+  <section class="section section-navy-base">
+    <div class="container">
+      <div class="reveal">
+        <span class="eyebrow">Why Choose Us</span>
+        <h2 class="headline">Printing Done <em>Properly</em></h2>
+        <div class="gold-rule"></div>
+      </div>
+      <div class="why-grid">
+        <div class="why-card reveal reveal-delay-1">
+          <div class="why-img img-wrap">
+            <img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=600&q=80"
+              alt="Fast Offset Press Operations">
+            <div class="img-overlay"></div>
+          </div>
+          <div class="why-content">
+            <h3 class="why-title">Fast Turnaround</h3>
+            <p class="why-desc">We respect your deadlines. From prepress to finished product, our streamlined process
+              ensures timely delivery without compromise.</p>
+          </div>
+        </div>
+        <div class="why-card reveal reveal-delay-2">
+          <div class="why-img img-wrap">
+            <img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=600&q=80"
+              alt="Graphic Design Team">
+            <div class="img-overlay"></div>
+          </div>
+          <div class="why-content">
+            <h3 class="why-title">Expert Design Team</h3>
+            <p class="why-desc">Our in-house designers work with Adobe CC and CorelDRAW — bringing your vision to life
+              with precision and creativity.</p>
+          </div>
+        </div>
+        <div class="why-card reveal reveal-delay-3">
+          <div class="why-img img-wrap">
+            <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=600&q=80"
+              alt="CTP Printing Technology">
+            <div class="img-overlay"></div>
+          </div>
+          <div class="why-content">
+            <h3 class="why-title">Cutting-Edge Technology</h3>
+            <p class="why-desc">First CTP technology in Southern Sri Lanka. Heidelberg Five Colour GTO 52 press —
+              world-class equipment for flawless results.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES PREVIEW -->
+  <section class="section section-navy-surface">
+    <div class="container">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:2rem;">
+        <div class="reveal">
+          <span class="eyebrow">What We Offer</span>
+          <h2 class="headline">Our <em>Services</em></h2>
+        </div>
+        <a href="services.html" class="btn btn-outline-light reveal">View All Services →</a>
+      </div>
+      <div class="services-preview reveal">
+        <div class="svc-card">
+          <div class="svc-img img-wrap">
+            <img src="https://images.unsplash.com/photo-1562654501-a0ccc0fc3fb1?auto=format&fit=crop&w=600&q=80"
+              alt="Offset Printing">
+            <div class="img-overlay"></div>
+          </div>
+          <div class="svc-content">
+            <span class="svc-num">01</span>
+            <div class="svc-name">Offset Printing</div>
+            <div class="svc-short">High-volume, colour-accurate printing</div>
+          </div>
+        </div>
+
+        <div class="svc-card">
+          <div class="svc-img img-wrap">
+            <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=600&q=80"
+              alt="CTP Plate Making">
+            <div class="img-overlay"></div>
+          </div>
+          <div class="svc-content">
+            <span class="svc-num">02</span>
+            <div class="svc-name">CTP Plate Making</div>
+            <div class="svc-short">Computer-to-Plate precision</div>
+          </div>
+        </div>
+
+        <div class="svc-card">
+          <div class="svc-img img-wrap">
+            <img src="https://images.unsplash.com/photo-1586075010923-2dd4570fb338?auto=format&fit=crop&w=600&q=80"
+              alt="Digital Printing">
+            <div class="img-overlay"></div>
+          </div>
+          <div class="svc-content">
+            <span class="svc-num">03</span>
+            <div class="svc-name">Digital Printing</div>
+            <div class="svc-short">Fast turnaround for short runs</div>
+          </div>
+        </div>
+
+        <div class="svc-card">
+          <div class="svc-img img-wrap">
+            <img src="https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=600&q=80"
+              alt="Heat Transfer">
+            <div class="img-overlay"></div>
+          </div>
+          <div class="svc-content">
+            <span class="svc-num">04</span>
+            <div class="svc-name">Heat Transfer</div>
+            <div class="svc-short">Vivid fabric & paper transfers</div>
+          </div>
+        </div>
+
+        <div class="svc-card">
+          <div class="svc-img img-wrap">
+            <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=600&q=80"
+              alt="Book Binding">
+            <div class="img-overlay"></div>
+          </div>
+          <div class="svc-content">
+            <span class="svc-num">05</span>
+            <div class="svc-name">Book Binding</div>
+            <div class="svc-short">Perfect, wire & saddle stitch</div>
+          </div>
+        </div>
+
+        <div class="svc-card">
+          <div class="svc-img img-wrap">
+            <img src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=600&q=80"
+              alt="Lamination">
+            <div class="img-overlay"></div>
+          </div>
+          <div class="svc-content">
+            <span class="svc-num">06</span>
+            <div class="svc-name">Lamination</div>
+            <div class="svc-short">Gloss, matte & silk finishes</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FACILITY SHOWCASE -->
+  <section class="section section-navy-base">
+    <div class="container">
+      <div class="facility-grid">
+        <div class="facility-img img-wrap reveal">
+          <img src="https://images.unsplash.com/photo-1572021335469-31706a17aaef?auto=format&fit=crop&w=800&q=80"
+            alt="Print House Facility Galle">
+          <div class="img-overlay"></div>
+        </div>
+        <div class="reveal reveal-delay-1">
+          <span class="eyebrow">Our Galle Press Facility</span>
+          <h2 class="headline">Precision Equipment in <em>Southern Sri Lanka</em></h2>
+          <div class="gold-rule"></div>
+          <p class="body-text" style="margin-bottom: 2rem;">Our expanded production plant in Galle features high-speed
+            offset machinery, Heidelberg multi-colour presses, and CTP plate setters. We handle everything from
+            pre-press design to high-volume commercial printing and finishing under one roof.</p>
+          <a href="about.html" class="btn btn-gold">Learn About Our Story</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AWARDS BANNER -->
+  <div class="awards-banner">
+    <div class="award-pill reveal">
+      <div class="award-pill-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.71 1.1-1.34 1.34-1.85a12.63 12.63 0 0 1-2.49-2.49c-.51.24-1.14.63-1.85 1.34z"/><path d="M15 9l-3 3"/><path d="M9 12l3-3"/><path d="M14.5 3a10 10 0 0 1 6.5 6.5c0 2.5-1 4.5-2.5 6L15 12l-3-3-3.5-3.5C10 4 12 3 14.5 3z"/></svg>
+      </div>
+      <div class="award-pill-text">
+        <strong>Established 2010</strong>
+        <span>Print House, Galle</span>
+      </div>
+    </div>
+    <div class="award-pill reveal reveal-delay-1">
+      <div class="award-pill-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+      </div>
+      <div class="award-pill-text">
+        <strong>First CTP — Southern SL</strong>
+        <span>2012</span>
+      </div>
+    </div>
+    <div class="award-pill reveal reveal-delay-2">
+      <div class="award-pill-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+      </div>
+      <div class="award-pill-text">
+        <strong>Regional Print Award</strong>
+        <span>SLAP 2013</span>
+      </div>
+    </div>
+    <div class="award-pill reveal reveal-delay-3">
+      <div class="award-pill-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 4H6v7a6 6 0 0 0 12 0V4z"/></svg>
+      </div>
+      <div class="award-pill-text">
+        <strong>Best Entrepreneur</strong>
+        <span>NEDA 2014</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <section class="section section-navy-surface" style="text-align:center">
+    <div class="container" style="max-width:680px">
+      <div class="reveal">
+        <span class="eyebrow" style="justify-content:center">Ready to Print?</span>
+        <h2 class="headline">Let's Create Something <em>Exceptional</em></h2>
+        <div class="gold-rule" style="margin: 2rem auto;"></div>
+        <p class="body-text" style="margin: 0 auto 3rem;">Tell us about your project and we'll have a personalised quote
+          ready for you within 24 hours.</p>
+        <a href="quotation.html" class="btn btn-gold">Request a Quotation</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo" style="margin-bottom:.5rem">
+          <div class="nav-logo-mark">PH</div>
+          <span class="nav-logo-text">PRINT<em>HOUSE</em></span>
+        </a>
+        <p>Sri Lanka's leading offset printing company. Delivering premium print solutions from Galle since 2010.</p>
+        <span class="footer-slap">Member — Sri Lanka Association of Printers</span>
+      </div>
+      <div class="footer-col">
+        <h5>Pages</h5>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="technology.html">Technology</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <ul>
+          <li>Offset Printing</li>
+          <li>Digital Printing</li>
+          <li>CTP Plate Making</li>
+          <li>Heat Transfer</li>
+          <li>Book Binding</li>
+          <li>Lamination</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <ul>
+          <li>Dangedara, Galle, Sri Lanka</li>
+          <li>+94 777 900 025</li>
+          <li><a href="mailto:printhousegalle@gmail.com">printhousegalle@gmail.com</a></li>
+          <li style="margin-top:1rem"><a href="quotation.html" class="btn btn-gold"
+              style="font-size:.7rem;padding:.6rem 1.2rem">Get a Quote</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-bottom-inner">
+        <p>© 2024 Print House, Galle, Sri Lanka. All rights reserved.</p>
+        <p><em>Crafted with precision &amp; passion</em></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

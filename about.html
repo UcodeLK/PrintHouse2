@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | Print House Sri Lanka</title>
+  <meta name="description" content="Learn about Print House — Sri Lanka's leading offset printing company based in Galle, pioneers of CTP technology in the Southern Province.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ---- STORY ---- */
+    .story-grid {
+      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 5rem; align-items: start;
+    }
+    .story-text p { font-size: 1.05rem; color: var(--text-body); font-weight: 300; line-height: 1.9; margin-bottom: 1.5rem; }
+    .story-text p strong { color: var(--white); font-weight: 500; }
+
+    .story-aside { display: flex; flex-direction: column; gap: 1.75rem; }
+    .aside-card {
+      padding: 2rem 2.25rem;
+      border-left: 2px solid var(--gold);
+      background: var(--navy-surface);
+      border-radius: 0 8px 8px 0;
+      border-top: 1px solid var(--navy-border);
+      border-right: 1px solid var(--navy-border);
+      border-bottom: 1px solid var(--navy-border);
+    }
+    .aside-card-year {
+      font-family: var(--serif); font-size: 1.8rem;
+      font-weight: 400; color: var(--gold-light);
+      display: block; line-height: 1; margin-bottom: .5rem;
+    }
+    .aside-card-title { font-size: .95rem; font-weight: 500; color: var(--white); margin-bottom: .4rem; }
+    .aside-card-desc { font-size: .85rem; color: var(--text-muted); font-weight: 300; line-height: 1.65; }
+
+    .about-image-banner {
+      height: 380px;
+      border-radius: 8px;
+      margin: 3rem 0;
+      border: 1px solid var(--navy-border-gold);
+    }
+
+    /* ---- VALUES ---- */
+    .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; margin-top: 3.5rem; }
+    .value-card {
+      padding: 3rem 2.25rem;
+      background: var(--navy-surface);
+      border: 1px solid var(--navy-border);
+      border-radius: 8px;
+      transition: all 0.35s var(--ease);
+    }
+    .value-card:hover {
+      border-color: var(--navy-border-gold);
+      transform: translateY(-4px);
+    }
+    .value-icon { font-size: 2.2rem; margin-bottom: 1.5rem; }
+    .value-title {
+      font-family: var(--serif); font-size: 1.3rem;
+      color: var(--white); font-weight: 400; margin-bottom: .75rem;
+    }
+    .value-desc { font-size: .9rem; color: var(--text-muted); font-weight: 300; line-height: 1.8; }
+
+    /* ---- TEAM NOTE ---- */
+    .team-note {
+      max-width: 780px; margin: 0 auto; text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .story-grid { grid-template-columns: 1fr; gap: 4rem; }
+      .values-grid { grid-template-columns: 1fr; gap: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="nav-logo-mark">PH</div>
+        <span class="nav-logo-text">PRINT<em>HOUSE</em></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="about.html" class="nav-link active">About</a></li>
+        <li><a href="services.html" class="nav-link">Services</a></li>
+        <li><a href="portfolio.html" class="nav-link">Portfolio</a></li>
+        <li><a href="technology.html" class="nav-link">Technology</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+        <li><a href="quotation.html" class="nav-cta">Get a Quote</a></li>
+      </ul>
+      <button class="nav-ham" id="ham" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <span class="eyebrow">Our Story</span>
+      <h1 class="headline">About <em>Print House</em></h1>
+      <div class="gold-rule"></div>
+      <p class="body-text">Sri Lanka's leading offset printing company, rooted in Galle and committed to printing excellence since 2010.</p>
+    </div>
+  </div>
+
+  <!-- OUR STORY -->
+  <section class="section section-navy-base">
+    <div class="container">
+      <div class="story-grid">
+        <div class="story-text reveal">
+          <span class="eyebrow">Who We Are</span>
+          <h2 class="headline">Built on a Foundation of <em>Quality</em></h2>
+          <div class="gold-rule"></div>
+          <p><strong>Print House</strong> is Sri Lanka's leading offset printing company. At Print House we make it our business to produce printed pieces that keep you looking good. We go the extra mile time after time to ensure your project is done right.</p>
+          <p>From business cards to full colour catalogues, every project is produced with attention to detail, budget, and timeline. We deliver results that meet your needs and exceed your expectations.</p>
+
+          <div class="about-image-banner img-wrap">
+            <img src="https://images.unsplash.com/photo-1572021335469-31706a17aaef?auto=format&fit=crop&w=1000&q=80" alt="Print House Workshop Facility">
+            <div class="img-overlay"></div>
+          </div>
+
+          <p>Our services expand to a wide range — brochures, business cards, leaflets, posters, book covers, bookmarks, and stickers. Our printed stationery includes letterheads, compliment slips, and business cards supplied across a wide range of paper types.</p>
+          <p>We do both graphic design and printing. Our teams of designers are well-trained and experienced creatives who bring your brand to life. We have introduced new trends to the Sri Lanka printing industry, setting examples for other printing companies with our outstanding performance.</p>
+          <p>Recently we expanded to a larger facility in Galle city, adding state-of-the-art equipment to help meet deadlines and increase productivity.</p>
+          <div style="margin-top:2.5rem">
+            <a href="contact.html" class="btn btn-gold">Get in Touch</a>
+          </div>
+        </div>
+        <div class="story-aside reveal reveal-delay-2">
+          <div class="aside-card">
+            <span class="aside-card-year">2010</span>
+            <div class="aside-card-title">Print House Established</div>
+            <div class="aside-card-desc">A new era of quality printing begins in Galle, Sri Lanka — with a vision to redefine print standards in the region.</div>
+          </div>
+          <div class="aside-card">
+            <span class="aside-card-year">2012</span>
+            <div class="aside-card-title">First CTP in Southern Sri Lanka</div>
+            <div class="aside-card-desc">Print House introduced Computer-to-Plate technology to the Southern Province — a first for the region.</div>
+          </div>
+          <div class="aside-card">
+            <span class="aside-card-year">2013</span>
+            <div class="aside-card-title">Regional Print Award</div>
+            <div class="aside-card-desc">Awarded "Best Large Scale Visiting Card" by the Sri Lanka Association of Printers at the regional awards.</div>
+          </div>
+          <div class="aside-card">
+            <span class="aside-card-year">2014</span>
+            <div class="aside-card-title">NEDA Best Entrepreneur Award</div>
+            <div class="aside-card-desc">Recognised as Southern Province Best Entrepreneur — Industry & Manufacturing Sector (Small Scale Business).</div>
+          </div>
+          <div class="aside-card">
+            <span class="aside-card-year">2014</span>
+            <div class="aside-card-title">Heidelberg Five Colour GTO 52</div>
+            <div class="aside-card-desc">Added the world-renowned Heidelberg Five Colour GTO 52 offset press to our facility for superior colour output.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stat-strip">
+    <div class="stat-card">
+      <span class="stat-num" data-target="15">0</span>
+      <span class="stat-label">Years of Excellence</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-num" data-target="500">0</span>
+      <span class="stat-label">Projects Completed</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-num" data-target="9">0</span>
+      <span class="stat-label">Core Services</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-num" data-target="4">0</span>
+      <span class="stat-label">Industry Awards</span>
+    </div>
+  </div>
+
+  <!-- VALUES -->
+  <section class="section section-navy-surface">
+    <div class="container">
+      <div style="text-align:center" class="reveal">
+        <span class="eyebrow" style="justify-content:center">What Drives Us</span>
+        <h2 class="headline">Our Core <em>Values</em></h2>
+      </div>
+      <div class="values-grid">
+        <div class="value-card reveal reveal-delay-1">
+          <div class="value-icon">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+          </div>
+          <div class="value-title">Precision</div>
+          <p class="value-desc">Every millimetre matters. Our meticulous attention to detail ensures every print job is produced exactly to specification.</p>
+        </div>
+        <div class="value-card reveal reveal-delay-2">
+          <div class="value-icon">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <div class="value-title">Reliability</div>
+          <p class="value-desc">Deadlines are promises. We build trust with every client by consistently delivering on time, every time.</p>
+        </div>
+        <div class="value-card reveal reveal-delay-3">
+          <div class="value-icon">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <div class="value-title">Integrity</div>
+          <p class="value-desc">Transparent pricing, honest advice, and genuine craftsmanship — we're a partner you can rely on for the long term.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM NOTE -->
+  <section class="section section-navy-base">
+    <div class="container">
+      <div class="team-note reveal">
+        <span class="eyebrow" style="justify-content:center">Our People</span>
+        <h2 class="headline">Experienced Designers &amp; <em>Print Specialists</em></h2>
+        <div class="gold-rule" style="margin: 2rem auto;"></div>
+        <p class="body-text" style="margin: 0 auto 3rem;">Our team of designers are trained in Adobe Creative Cloud and CorelDRAW, handling everything from initial concept to print-ready artwork. The technology we use is the latest — equipment imported from world-leading manufacturers and software trusted by designers worldwide.</p>
+        <a href="services.html" class="btn btn-outline-light">Explore Our Services</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo" style="margin-bottom:.5rem">
+          <div class="nav-logo-mark">PH</div>
+          <span class="nav-logo-text">PRINT<em>HOUSE</em></span>
+        </a>
+        <p>Sri Lanka's leading offset printing company. Premium print solutions from Galle since 2010.</p>
+        <span class="footer-slap">Member — Sri Lanka Association of Printers</span>
+      </div>
+      <div class="footer-col">
+        <h5>Pages</h5>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="technology.html">Technology</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <ul>
+          <li>Offset Printing</li>
+          <li>Digital Printing</li>
+          <li>CTP Plate Making</li>
+          <li>Heat Transfer</li>
+          <li>Book Binding</li>
+          <li>Lamination</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <ul>
+          <li>Dangedara, Galle, Sri Lanka</li>
+          <li>+94 777 900 025</li>
+          <li><a href="mailto:printhousegalle@gmail.com">printhousegalle@gmail.com</a></li>
+          <li style="margin-top:1rem"><a href="quotation.html" class="btn btn-gold" style="font-size:.7rem;padding:.6rem 1.2rem">Get a Quote</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-bottom-inner">
+        <p>© 2024 Print House, Galle, Sri Lanka. All rights reserved.</p>
+        <p><em>Crafted with precision &amp; passion</em></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

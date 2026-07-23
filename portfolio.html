@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio | Print House Sri Lanka</title>
+  <meta name="description" content="Browse Print House's portfolio — business cards, brochures, book covers, boxes, posters, certificates and more.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Filters */
+    .filters {
+      display: flex; gap: .75rem; flex-wrap: wrap;
+      margin-bottom: 3.5rem; justify-content: center;
+    }
+    .filter-btn {
+      padding: .6rem 1.4rem;
+      border: 1px solid var(--navy-border);
+      border-radius: 100px;
+      font-size: .85rem; font-weight: 400;
+      color: var(--text-muted);
+      background: var(--navy-surface);
+      transition: all .3s var(--ease);
+    }
+    .filter-btn:hover { border-color: var(--navy-border-gold); color: var(--white); }
+    .filter-btn.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--navy-base);
+      font-weight: 500;
+    }
+
+    /* Grid */
+    .port-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.75rem;
+    }
+    .port-card {
+      border-radius: 8px; overflow: hidden;
+      background: var(--navy-surface);
+      border: 1px solid var(--navy-border);
+      position: relative;
+      aspect-ratio: 3/4;
+      transition: all .35s var(--ease);
+    }
+    .port-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--navy-border-gold);
+      box-shadow: var(--shadow-card);
+    }
+    .port-card img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.6s var(--ease);
+    }
+    .port-card:hover img {
+      transform: scale(1.08);
+    }
+    .port-card-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(5, 10, 20, 0.9) 100%);
+      opacity: 0; transition: opacity .35s;
+      display: flex; align-items: flex-end; padding: 1.5rem;
+    }
+    .port-card:hover .port-card-overlay { opacity: 1; }
+    .port-card-cat {
+      display: block; font-size: .7rem; font-weight: 500;
+      letter-spacing: .15em; text-transform: uppercase;
+      color: var(--gold-light); margin-bottom: .4rem;
+    }
+    .port-card-name { font-size: 1rem; font-weight: 500; color: var(--white); }
+
+    .port-item { transition: opacity .3s, transform .3s; }
+    .port-item.hidden { display: none; }
+
+    @media (max-width: 950px) { .port-grid { grid-template-columns: repeat(3, 1fr); gap: 1.25rem; } }
+    @media (max-width: 650px) { .port-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 450px) { .port-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="nav-logo-mark">PH</div>
+        <span class="nav-logo-text">PRINT<em>HOUSE</em></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+        <li><a href="services.html" class="nav-link">Services</a></li>
+        <li><a href="portfolio.html" class="nav-link active">Portfolio</a></li>
+        <li><a href="technology.html" class="nav-link">Technology</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+        <li><a href="quotation.html" class="nav-cta">Get a Quote</a></li>
+      </ul>
+      <button class="nav-ham" id="ham" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <span class="eyebrow">Our Work</span>
+      <h1 class="headline">Portfolio of <em>Excellence</em></h1>
+      <div class="gold-rule"></div>
+      <p class="body-text">Every project tells a story. Browse our work across categories.</p>
+    </div>
+  </div>
+
+  <section class="section section-navy-base">
+    <div class="container">
+      <!-- Filters -->
+      <div class="filters reveal">
+        <button class="filter-btn active" data-filter="all">All Work</button>
+        <button class="filter-btn" data-filter="business-cards">Business Cards</button>
+        <button class="filter-btn" data-filter="brochures">Brochures</button>
+        <button class="filter-btn" data-filter="book-covers">Book Covers</button>
+        <button class="filter-btn" data-filter="boxes">Boxes &amp; Labels</button>
+        <button class="filter-btn" data-filter="posters">Posters</button>
+        <button class="filter-btn" data-filter="certificates">Certificates</button>
+        <button class="filter-btn" data-filter="other">Other</button>
+      </div>
+
+      <!-- Grid -->
+      <div class="port-grid" id="portGrid">
+
+        <!-- Business Cards -->
+        <div class="port-item reveal" data-cat="business-cards">
+          <div class="port-card">
+            <img src="https://images.unsplash.com/photo-1616469829941-c7200edec809?auto=format&fit=crop&w=600&q=80" alt="Kahuna Design Business Card">
+            <div class="port-card-overlay">
+              <div><span class="port-card-cat">Business Cards</span><div class="port-card-name">Kahuna Design</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="port-item reveal reveal-delay-1" data-cat="business-cards">
+          <div class="port-card">
+            <img src="https://images.unsplash.com/photo-1586075010923-2dd4570fb338?auto=format&fit=crop&w=600&q=80" alt="Lucky Tuna Business Card">
+            <div class="port-card-overlay">
+              <div><span class="port-card-cat">Business Cards</span><div class="port-card-name">Lucky Tuna</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="port-item reveal reveal-delay-2" data-cat="business-cards">
+          <div class="port-card">
+            <img src="https://images.unsplash.com/photo-1593642532973-d31b6557fa68?auto=format&fit=crop&w=600&q=80" alt="Mally-Johnson Business Card">
+            <div class="port-card-overlay">
+              <div><span class="port-card-cat">Business Cards</span><div class="port-card-name">Mally-Johnson</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="port-item reveal reveal-delay-3" data-cat="business-cards">
+          <div class="port-card">
+            <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=600&q=80" alt="Manel Kahingala Card">
+            <div class="port-card-overlay">
+              <div><span class="port-card-cat">Business Cards</span><div class="port-card-name">Manel Kahingala</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Brochures -->
+        <div class="port-item reveal" data-cat="brochures">
+          <div class="port-card">
+            <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=600&q=80" alt="City Fashion Brochure">
+            <div class="port-card-overlay">
+              <div><span class="port-card-cat">Brochures</span><div class="port-card-name">City Fashion</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="port-item reveal reveal-delay-1" data-cat="brochures">
+          <div class="port-card">
+            <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=600&q=80" alt="Ella Gap Tourism Brochure">
+            <div class="port-card-overlay">
+              <div><span class="port-card-cat">Brochures</span><div class="port-card-name">Ella Gap Tourism</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="port-item reveal reveal-delay-2" data-cat="brochures">
+          <div class="port-card">
+            <img src="https://images.unsplash.com/photo-1563986768494-4dee2763ff3f?auto=format&fit=crop&w=600&q=80" alt="Paragon Hotel Catalogue">
+            <div class="port-card-overlay">
+              <div><span class="port-card-cat">Brochures</span><div class="port-card-name">Paragon Hotel</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="port-item reveal reveal-delay-3" data-cat="brochures">
+          <div class="port-card">
+            <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80" alt="Kahandakanda Brochure">
+            <div class="port-card-overlay">
+              <div><span class="port-card-cat">Brochures</span><div class="port-card-name">Kahandakanda Hotel</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Book Covers -->
+        <div class="port-item reveal" data-cat="book-covers">
+          <div class="port-card">
+            <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=600&q=80" alt="Chandralal Edition Cover">
+            <div class="port-card-overlay">
+              <div><span class="port-card-cat">Book Covers</span><div class="port-card-name">Chandralal Edition</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="port-item reveal reveal-delay-1" data-cat="book-covers">
+          <div class="port-card">
+            <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=600&q=80" alt="Karapitiya Cover">
+            <div class="port-card-overlay">
+              <div><span class="port-card-cat">Book Covers</span><div class="port-card-name">Karapitiya Cover</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="port-item reveal reveal-delay-2" data-cat="book-covers">
+          <div class="port-card">
+            <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=600&q=80" alt="Madutu Mahindaya Cover">
+            <div class="port-card-overlay">
+              <div><span class="port-card-cat">Book Covers</span><div class="port-card-name">Madutu Mahindaya</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Boxes -->
+        <div class="port-item reveal" data-cat="boxes">
+          <div class="port-card">
+            <img src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=600&q=80" alt="Caramel Packaging">
+            <div class="port-card-overlay">
+              <div><span class="port-card-cat">Boxes &amp; Labels</span><div class="port-card-name">Caramel Packaging</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="port-item reveal reveal-delay-1" data-cat="boxes">
+          <div class="port-card">
+            <img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=600&q=80" alt="Sahana Cake Box">
+            <div class="port-card-overlay">
+              <div><span class="port-card-cat">Boxes &amp; Labels</span><div class="port-card-name">Sahana Cake Box</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="port-item reveal reveal-delay-2" data-cat="boxes">
+          <div class="port-card">
+            <img src="https://images.unsplash.com/photo-1607344645866-009c320c5ab8?auto=format&fit=crop&w=600&q=80" alt="Demolac Label Design">
+            <div class="port-card-overlay">
+              <div><span class="port-card-cat">Boxes &amp; Labels</span><div class="port-card-name">Demolac Label</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Posters -->
+        <div class="port-item reveal" data-cat="posters">
+          <div class="port-card">
+            <img src="https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=600&q=80" alt="Cultural Event Poster">
+            <div class="port-card-overlay">
+              <div><span class="port-card-cat">Posters</span><div class="port-card-name">Cultural Event Poster</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="port-item reveal reveal-delay-1" data-cat="posters">
+          <div class="port-card">
+            <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=600&q=80" alt="Laksman Production Poster">
+            <div class="port-card-overlay">
+              <div><span class="port-card-cat">Posters</span><div class="port-card-name">Laksman Production</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Certificates -->
+        <div class="port-item reveal" data-cat="certificates">
+          <div class="port-card">
+            <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=600&q=80" alt="Award Certificate">
+            <div class="port-card-overlay">
+              <div><span class="port-card-cat">Certificates</span><div class="port-card-name">Award Certificate</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="port-item reveal reveal-delay-1" data-cat="certificates">
+          <div class="port-card">
+            <img src="https://images.unsplash.com/photo-1450133064473-71024230f91b?auto=format&fit=crop&w=600&q=80" alt="Corporate Certificate">
+            <div class="port-card-overlay">
+              <div><span class="port-card-cat">Certificates</span><div class="port-card-name">Corporate Certificate</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Other -->
+        <div class="port-item reveal" data-cat="other">
+          <div class="port-card">
+            <img src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=600&q=80" alt="Corporate Suite Stationery">
+            <div class="port-card-overlay">
+              <div><span class="port-card-cat">Letterheads</span><div class="port-card-name">Corporate Suite</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="port-item reveal reveal-delay-1" data-cat="other">
+          <div class="port-card">
+            <img src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=600&q=80" alt="Print House Calendar">
+            <div class="port-card-overlay">
+              <div><span class="port-card-cat">Other</span><div class="port-card-name">Print House Calendar</div></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section section-navy-surface" style="text-align:center">
+    <div class="container" style="max-width:680px">
+      <div class="reveal">
+        <span class="eyebrow" style="justify-content:center">Your Project, Next</span>
+        <h2 class="headline">Let's Add Your Work to <em>Our Portfolio</em></h2>
+        <div class="gold-rule" style="margin: 2rem auto;"></div>
+        <p class="body-text" style="margin: 0 auto 3rem;">Ready to create something worth showing off? Request a quote and let's get started.</p>
+        <a href="quotation.html" class="btn btn-gold">Request a Quotation</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo" style="margin-bottom:.5rem">
+          <div class="nav-logo-mark">PH</div>
+          <span class="nav-logo-text">PRINT<em>HOUSE</em></span>
+        </a>
+        <p>Sri Lanka's leading offset printing company. Premium print solutions from Galle since 2010.</p>
+        <span class="footer-slap">Member — Sri Lanka Association of Printers</span>
+      </div>
+      <div class="footer-col">
+        <h5>Pages</h5>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="technology.html">Technology</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <ul>
+          <li>Offset Printing</li>
+          <li>Digital Printing</li>
+          <li>CTP Plate Making</li>
+          <li>Heat Transfer</li>
+          <li>Book Binding</li>
+          <li>Lamination</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <ul>
+          <li>Dangedara, Galle, Sri Lanka</li>
+          <li>+94 777 900 025</li>
+          <li><a href="mailto:printhousegalle@gmail.com">printhousegalle@gmail.com</a></li>
+          <li style="margin-top:1rem"><a href="quotation.html" class="btn btn-gold" style="font-size:.7rem;padding:.6rem 1.2rem">Get a Quote</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-bottom-inner">
+        <p>© 2024 Print House, Galle, Sri Lanka. All rights reserved.</p>
+        <p><em>Crafted with precision &amp; passion</em></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // Portfolio filter
+    const btns = document.querySelectorAll('.filter-btn');
+    const items = document.querySelectorAll('.port-item');
+    btns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        btns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.filter;
+        items.forEach(item => {
+          item.style.display = (f === 'all' || item.dataset.cat === f) ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>

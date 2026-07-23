@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | Print House Sri Lanka</title>
+  <meta name="description" content="Get in touch with Print House in Galle, Sri Lanka. Contact details, office location map, phone numbers, and direct message form.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .contact-cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+    .c-card {
+      background: var(--navy-surface);
+      border: 1px solid var(--navy-border);
+      border-radius: 8px;
+      padding: 2rem 1.5rem;
+      transition: all 0.35s var(--ease);
+    }
+    .c-card:hover {
+      border-color: var(--navy-border-gold);
+      transform: translateY(-4px);
+    }
+    .c-card-icon {
+      font-size: 1.75rem;
+      margin-bottom: .85rem;
+    }
+    .c-card-title {
+      font-size: .75rem; font-weight: 500;
+      letter-spacing: .15em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: .5rem;
+    }
+    .c-card-text {
+      font-size: .9rem; color: var(--text-muted);
+      font-weight: 300; line-height: 1.7;
+    }
+    .c-card-text a { color: var(--white); font-weight: 400; }
+    .c-card-text a:hover { color: var(--gold-light); }
+
+    .map-box {
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--navy-border);
+      height: 320px;
+    }
+    .map-box iframe {
+      width: 100%; height: 100%; border: 0; filter: grayscale(0.8) contrast(1.2) invert(0.9);
+    }
+
+    .form-wrap {
+      background: var(--navy-surface);
+      border: 1px solid var(--navy-border);
+      border-radius: 8px;
+      padding: 3.5rem 3rem;
+      box-shadow: var(--shadow-soft);
+    }
+    .form-wrap h3 {
+      font-family: var(--serif);
+      font-size: 1.6rem; font-weight: 400;
+      color: var(--white); margin-bottom: 2rem;
+    }
+
+    @media (max-width: 950px) {
+      .contact-grid { grid-template-columns: 1fr; gap: 3.5rem; }
+      .form-wrap { padding: 2.5rem 2rem; }
+    }
+    @media (max-width: 550px) {
+      .contact-cards { grid-template-columns: 1fr; gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="nav-logo-mark">PH</div>
+        <span class="nav-logo-text">PRINT<em>HOUSE</em></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+        <li><a href="services.html" class="nav-link">Services</a></li>
+        <li><a href="portfolio.html" class="nav-link">Portfolio</a></li>
+        <li><a href="technology.html" class="nav-link">Technology</a></li>
+        <li><a href="contact.html" class="nav-link active">Contact</a></li>
+        <li><a href="quotation.html" class="nav-cta">Get a Quote</a></li>
+      </ul>
+      <button class="nav-ham" id="ham" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <span class="eyebrow">Get In Touch</span>
+      <h1 class="headline">Contact <em>Us</em></h1>
+      <div class="gold-rule"></div>
+      <p class="body-text">Have a query or need guidance for your printing project? Reach out to our friendly team in Galle.</p>
+    </div>
+  </div>
+
+  <section class="section section-navy-base">
+    <div class="container">
+      <div class="contact-grid">
+
+        <!-- Info & Map Column -->
+        <div class="reveal">
+          <span class="eyebrow">Reach Us</span>
+          <h2 class="headline" style="margin-bottom: 2rem;">Office &amp; <em>Location</em></h2>
+
+          <div class="contact-cards">
+            <div class="c-card">
+              <div class="c-card-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div class="c-card-title">Address</div>
+              <div class="c-card-text">Print House,<br>Dangedara, Galle,<br>Sri Lanka</div>
+            </div>
+
+            <div class="c-card">
+              <div class="c-card-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div class="c-card-title">Phone</div>
+              <div class="c-card-text">
+                +94 777 900 025<br>
+                +94 773 761 866<br>
+                +94 915 059 000
+              </div>
+            </div>
+
+            <div class="c-card">
+              <div class="c-card-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              <div class="c-card-title">Email</div>
+              <div class="c-card-text">
+                <a href="mailto:printhousegalle@gmail.com">printhousegalle@gmail.com</a>
+              </div>
+            </div>
+
+            <div class="c-card">
+              <div class="c-card-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <div class="c-card-title">Working Hours</div>
+              <div class="c-card-text">
+                Mon – Fri: 8:30 AM – 5:30 PM<br>
+                Saturday: 8:30 AM – 1:00 PM
+              </div>
+            </div>
+          </div>
+
+          <div class="map-box">
+            <iframe src="https://maps.google.com/maps?f=q&amp;source=s_q&amp;hl=en&amp;geocode=&amp;q=Print+House,+Dangedara,+Galle,+Sri+Lanka&amp;aq=&amp;sll=6.050409,80.220001&amp;sspn=0.012675,0.021136&amp;dirflg=w&amp;ie=UTF8&amp;hq=Print+House,+Dangedara,+Galle,+Sri+Lanka&amp;t=m&amp;z=17&amp;iwloc=A&amp;output=embed"></iframe>
+          </div>
+        </div>
+
+        <!-- Form Column -->
+        <div class="form-wrap reveal reveal-delay-1">
+          <h3>Send Us a Message</h3>
+          <form id="ContactForm">
+            <div class="form-group">
+              <label for="c-name">Full Name *</label>
+              <input type="text" id="c-name" name="name" placeholder="Your name" required>
+            </div>
+            <div class="form-group">
+              <label for="c-email">Email Address *</label>
+              <input type="email" id="c-email" name="email" placeholder="your.email@domain.com" required>
+            </div>
+            <div class="form-group">
+              <label for="c-subject">Subject</label>
+              <input type="text" id="c-subject" name="subject" placeholder="General Inquiry / Project Question">
+            </div>
+            <div class="form-group">
+              <label for="c-msg">Message *</label>
+              <textarea id="c-msg" name="message" rows="5" placeholder="How can we help you?" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-gold" style="width: 100%; justify-content: center; margin-top: .75rem;">Send Message</button>
+          </form>
+          <div class="form-success">
+            ✓ Thank you! Your message has been sent successfully.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo" style="margin-bottom:.5rem">
+          <div class="nav-logo-mark">PH</div>
+          <span class="nav-logo-text">PRINT<em>HOUSE</em></span>
+        </a>
+        <p>Sri Lanka's leading offset printing company. Premium print solutions from Galle since 2010.</p>
+        <span class="footer-slap">Member — Sri Lanka Association of Printers</span>
+      </div>
+      <div class="footer-col">
+        <h5>Pages</h5>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="technology.html">Technology</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <ul>
+          <li>Offset Printing</li>
+          <li>Digital Printing</li>
+          <li>CTP Plate Making</li>
+          <li>Heat Transfer</li>
+          <li>Book Binding</li>
+          <li>Lamination</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <ul>
+          <li>Dangedara, Galle, Sri Lanka</li>
+          <li>+94 777 900 025</li>
+          <li><a href="mailto:printhousegalle@gmail.com">printhousegalle@gmail.com</a></li>
+          <li style="margin-top:1rem"><a href="quotation.html" class="btn btn-gold" style="font-size:.7rem;padding:.6rem 1.2rem">Get a Quote</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-bottom-inner">
+        <p>© 2024 Print House, Galle, Sri Lanka. All rights reserved.</p>
+        <p><em>Crafted with precision &amp; passion</em></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
